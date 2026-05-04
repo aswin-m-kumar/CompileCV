@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fontawesome5}
+
+\pagestyle{empty}
+
+\newcommand{\resumesection}[1]{
+  \vspace{8pt}
+  {\large \textbf{#1}} \\
+  \vspace{3pt}
+  \noindent\rule{7in}{0.4pt}
+}
+
+\newcommand{\job}[4]{
+  {\textbf{#1}} \hfill #3 \\
+  {\textit{#2}} \hfill #4 \\
+  \vspace{3pt}
+}
+
+\newcommand{\bullet}[1]{
+  \item #1
+}
+
+\begin{document}
+
+% Header
+\begin{center}
+  {\LARGE \textbf{{{ name }}}} \\
+  {% if phone %}\faMobile\ {{ phone }} \hspace{10pt}{% endif %}
+  {% if email %}\faEnvelope\ {{ email }}{% endif %} \\
+  {% if linkedin_url %}\faLinkedin\ \href{{{ linkedin_url }}}{LinkedIn}{% endif %}
+  {% if portfolio_url %}\hspace{10pt}\faGlobe\ \href{{{ portfolio_url }}}{Portfolio}{% endif %}
+\end{center}
+
+\vspace{8pt}
+
+% Summary
+{% if summary %}
+\resumesection{Professional Summary}
+{{ summary }}
+\vspace{6pt}
+{% endif %}
+
+% Skills
+{% if skills %}
+\resumesection{Skills}
+{{ skills | join(', ') }}
+\vspace{6pt}
+{% endif %}
+
+% Experience
+{% if experience %}
+\resumesection{Experience}
+{% for job in experience %}
+\job{{{ job.company }}}{{{ job.role }}}{{{ job.start_date }}}{{{ job.end_date }}}
+\begin{itemize}
+{% for bullet in job.bullets %}
+  \bullet{{{ bullet }}}
+{% endfor %}
+\end{itemize}
+\vspace{3pt}
+{% endfor %}
+{% endif %}
+
+% Projects
+{% if projects %}
+\resumesection{Projects}
+{% for proj in projects %}
+{\textbf{{{ proj.title }}}} --- \textit{{{ proj.tools }}} \\
+\begin{itemize}
+{% for bullet in proj.bullets %}
+  \bullet{{{ bullet }}}
+{% endfor %}
+\end{itemize}
+\vspace{3pt}
+{% endfor %}
+{% endif %}
+
+% Education
+{% if education %}
+\resumesection{Education}
+{% for edu in education %}
+\textbf{{{ edu.institution }}} \\
+{{ edu.degree }} in {{ edu.field }}{% if edu.graduation_date %} — {{ edu.graduation_date }}{% endif %} \\
+\vspace{3pt}
+{% endfor %}
+{% endif %}
+
+\end{document}
